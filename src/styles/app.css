@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-[#f7f8fa] text-[#102238] antialiased; }
+}
+
+@layer components {
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.22em] text-[#bd801c]; }
+  .section-title { @apply mt-3 text-4xl font-semibold tracking-tight sm:text-5xl; }
+}
