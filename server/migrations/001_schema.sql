@@ -144,13 +144,21 @@ CREATE POLICY users_insert_self_or_admin ON public.users FOR INSERT WITH CHECK (
 DROP POLICY IF EXISTS users_delete_admin ON public.users;
 CREATE POLICY users_delete_admin ON public.users FOR DELETE USING (public.is_admin());
 
+DROP POLICY IF EXISTS subscriptions_own_or_admin ON public.subscriptions;
 CREATE POLICY subscriptions_own_or_admin ON public.subscriptions FOR ALL USING (auth.uid() = user_id OR public.is_admin()) WITH CHECK (auth.uid() = user_id OR public.is_admin());
+DROP POLICY IF EXISTS payments_own_or_admin ON public.payments;
 CREATE POLICY payments_own_or_admin ON public.payments FOR ALL USING (auth.uid() = user_id OR public.is_admin()) WITH CHECK (auth.uid() = user_id OR public.is_admin());
+DROP POLICY IF EXISTS companies_authenticated_read ON public.companies;
 CREATE POLICY companies_authenticated_read ON public.companies FOR SELECT USING (auth.role() = 'authenticated' OR public.is_admin());
+DROP POLICY IF EXISTS companies_admin_write ON public.companies;
 CREATE POLICY companies_admin_write ON public.companies FOR ALL USING (public.is_admin()) WITH CHECK (public.is_admin());
+DROP POLICY IF EXISTS signals_authenticated_read ON public.signals;
 CREATE POLICY signals_authenticated_read ON public.signals FOR SELECT USING (auth.role() = 'authenticated' OR public.is_admin());
+DROP POLICY IF EXISTS signals_admin_write ON public.signals;
 CREATE POLICY signals_admin_write ON public.signals FOR ALL USING (public.is_admin()) WITH CHECK (public.is_admin());
+DROP POLICY IF EXISTS opportunities_authenticated_read ON public.opportunities;
 CREATE POLICY opportunities_authenticated_read ON public.opportunities FOR SELECT USING (auth.role() = 'authenticated' OR public.is_admin());
+DROP POLICY IF EXISTS opportunities_admin_write ON public.opportunities;
 CREATE POLICY opportunities_admin_write ON public.opportunities FOR ALL USING (public.is_admin()) WITH CHECK (public.is_admin());
 
 -- Restrict direct schema access to API roles; policies above govern row access.
